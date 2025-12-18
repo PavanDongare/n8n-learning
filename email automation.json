@@ -1,0 +1,324 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        368
+      ],
+      "id": "a568b908-e376-465f-b6b7-23446f9e6c51",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.Subject }}{{ $json.snippet }}{{ $json.text }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Primary",
+              "description": "=anything that is personal message such as email from friend or family or direct recruiter"
+            },
+            {
+              "category": "finance",
+              "description": "=Any finaincial transaction related, tax related that is specific to my own transactions, taxes, finainces"
+            },
+            {
+              "category": "prmotional",
+              "description": "=anything that looks like advertisment , promotions excluding job related ads. "
+            },
+            {
+              "category": "Job alerts",
+              "description": "=any job related alerts which are not directly personal. Like only those which look like bulk alerts"
+            },
+            {
+              "category": "social",
+              "description": "=anything from social media sites"
+            },
+            {
+              "category": "mix",
+              "description": "=anything that that does not fix in others"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        368
+      ],
+      "id": "b716c9f5-1bfb-4993-aca5-5d0dd00ef884",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        304,
+        720
+      ],
+      "id": "c3381439-dae8-48b9-ab32-61fa3162769d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sUL92uyIzlwytFEb",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "CATEGORY_PERSONAL"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        -112
+      ],
+      "id": "e20986d8-071d-4b5d-abba-da0e604ebf83",
+      "name": "personal email",
+      "webhookId": "09c83962-a227-4a3b-9941-c51ceae90506",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_2453126483619318389"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        80
+      ],
+      "id": "c6af73e2-d482-4462-972b-33b5833313cb",
+      "name": "finance transaction",
+      "webhookId": "09c83962-a227-4a3b-9941-c51ceae90506",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_5981583718054534815",
+          "CATEGORY_PROMOTIONS"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        272
+      ],
+      "id": "f04f5b29-e9a3-46f3-8be8-92a4d3e53ca0",
+      "name": "promotions",
+      "webhookId": "09c83962-a227-4a3b-9941-c51ceae90506",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_5913581730564698071"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        464
+      ],
+      "id": "1ed7f61c-1626-4682-bced-8c2bff4a9b4e",
+      "name": "Job Alerts",
+      "webhookId": "09c83962-a227-4a3b-9941-c51ceae90506",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_7044319945366483261"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        848
+      ],
+      "id": "906cf2bb-c260-4c7e-a4db-997957c90e6e",
+      "name": "MIX remaining",
+      "webhookId": "09c83962-a227-4a3b-9941-c51ceae90506",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_7663534680378339991",
+          "CATEGORY_SOCIAL"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        656
+      ],
+      "id": "417e889c-bf9f-4229-83cf-2b39c8f4140d",
+      "name": "social media",
+      "webhookId": "09c83962-a227-4a3b-9941-c51ceae90506",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wKzCedU7vbSTwhH3",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "personal email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "finance transaction",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "promotions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Job Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "social media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "MIX remaining",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1b276430-ee46-40de-9da6-1e8b0b6fd3b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e2682bd3de6acc59dc03541c54d503d7b1904c0165df9888c3d396d6f690aa7f"
+  },
+  "id": "V30rqLZUDcIUWn2t",
+  "tags": []
+}
